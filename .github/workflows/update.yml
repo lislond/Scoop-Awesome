@@ -4,11 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - 'packages/**'
+      - 'bucket/**'
       - 'scripts/update.py'
       - '.github/workflows/update.yml'
   schedule:
-    - cron: '23 */4 * * *'
+    - cron: '23 16 * * *'
   workflow_dispatch:
 
 permissions:

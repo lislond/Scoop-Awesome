@@ -1,4 +1,5 @@
 {
+    "version": "3.2.0",
     "description": "AirDrop and cross-platform file sharing on Windows using supported Wi-Fi adapters.",
     "homepage": "https://github.com/zheznanohana/nekodrop",
     "license": "GPL-2.0-only",
@@ -25,10 +26,20 @@
             "}"
         ]
     },
-    "checkver": {"github": "https://github.com/zheznanohana/nekodrop"},
+    "checkver": {
+        "github": "https://github.com/zheznanohana/nekodrop"
+    },
     "autoupdate": {
         "architecture": {
-            "64bit": {"url": "https://github.com/zheznanohana/nekodrop/releases/download/v$version/nekodrop-$version-setup.exe#/nekodrop-setup.exe"}
+            "64bit": {
+                "url": "https://github.com/zheznanohana/nekodrop/releases/download/v$version/nekodrop-$version-setup.exe#/nekodrop-setup.exe"
+            }
+        }
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/zheznanohana/nekodrop/releases/download/v3.2.0/nekodrop-3.2.0-setup.exe#/nekodrop-setup.exe",
+            "hash": "177d8767fa115072fda59a55cf10ff121f7eed245099ec0a9528d3cfac3a4279"
         }
     }
 }

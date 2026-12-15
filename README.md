@@ -1,22 +1,22 @@
 # awesome
 
-适用于 Windows 的 Scoop bucket，跟踪下列项目的 GitHub 稳定版。
+适用于 Windows 的 Scoop bucket，自动跟踪下列项目的 GitHub 稳定版。
 
 | Scoop 包名 | 上游项目 | Windows 架构 | 安装方式 |
 | --- | --- | --- | --- |
 | `arke` | [Arke](https://github.com/Koimsurai/Arke) | x64、ARM64 | 便携 EXE |
 | `argus` | [Argus](https://github.com/Ray-lea/Argus) | x64、ARM64 | 便携 EXE |
+| `flectar-mail` | [Flectar Mail](https://github.com/flectar/mail) | x64、ARM64 | 便携 ZIP |
 | `misterdownloadmanager` | [Mister Download Manager](https://github.com/anefzaoui/misterdownloadmanager) | x64、ARM64、x86 | 便携 ZIP，保留 `data` 目录 |
 | `nekodrop` | [NekoDrop](https://github.com/zheznanohana/nekodrop) | x64 | 官方交互安装器，需管理员批准以安装驱动 |
 
 ## 添加与安装
 
-将 `YOUR_GITHUB_USER` 替换为仓库所有者的 GitHub 用户名。首次使用前，确认仓库的 **Actions → Update Scoop manifests** 已成功运行。
-
 ```powershell
-scoop bucket add awesome https://github.com/YOUR_GITHUB_USER/awesome.git
+scoop bucket add awesome https://github.com/lislond/Scoop-Awesome.git
 scoop install awesome/arke
 scoop install awesome/argus
+scoop install awesome/flectar-mail
 scoop install awesome/misterdownloadmanager
 scoop install awesome/nekodrop
 ```
@@ -25,16 +25,10 @@ scoop install awesome/nekodrop
 
 ## 发布与维护
 
-若本机使用 GitHub CLI，在仓库根目录登录 GitHub 后运行以下命令创建公开仓库并推送。
+GitHub Actions 每天北京时间 00:23 检查上游稳定版，更新清单并提交。也可以在 Actions 页面点击 **Run workflow**，或运行 `python scripts/update.py`。
 
-```powershell
-git init -b main
-git add -- .github README.md bucket packages scripts
-git commit -m "Initialize awesome Scoop bucket"
-gh auth login
-gh repo create awesome --public --source . --remote origin --push
-```
+Flectar Mail 首次收录 `0.1.0-beta.1`，上游发布符合版本格式的稳定版后将自动更新。
 
-首次推送会触发更新流程，之后每四小时检查一次，也可以在 Actions 页面点击 **Run workflow** 手动检查。流程读取各上游标记为 Latest 的正式版本，从对应发布资产获取 SHA-256，再提交生成的 Scoop 清单。遇到缺失资产、缺失校验值或同一下载地址的校验值发生变化时，流程会在日志中指出受影响的软件。
+新增软件时，在 `bucket/` 中创建带下载地址和 SHA-256 的 Scoop 清单。该文件的 `checkver` 与 `autoupdate` 配置用于后续自动更新。
 
-新增或修改软件时编辑 `packages/` 内的模板。`bucket/` 内是自动生成并供 Scoop 使用的清单。
+推送清单到 GitHub 后，运行 `scoop update` 同步本机的 bucket 清单。
