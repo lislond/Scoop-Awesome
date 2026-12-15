@@ -1,0 +1,14 @@
+{
+    "description": "A file explorer for Windows built with Rust and GPUI.",
+    "homepage": "https://github.com/Koimsurai/Arke",
+    "license": "AGPL-3.0",
+    "bin": "arke.exe",
+    "shortcuts": [["arke.exe", "Arke"]],
+    "checkver": {"github": "https://github.com/Koimsurai/Arke"},
+    "autoupdate": {
+        "architecture": {
+            "64bit": {"url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe"},
+            "arm64": {"url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe#/arke.exe"}
+        }
+    }
+}

@@ -1,0 +1,34 @@
+{
+    "description": "AirDrop and cross-platform file sharing on Windows using supported Wi-Fi adapters.",
+    "homepage": "https://github.com/zheznanohana/nekodrop",
+    "license": "GPL-2.0-only",
+    "notes": "NekoDrop uses its own interactive installer and needs administrator approval to install drivers. Windows 10 version 2004 or later, or Windows 11 x64, and a supported Wi-Fi adapter are required.",
+    "installer": {
+        "script": [
+            "$setup = Start-Process -FilePath (Join-Path $dir 'nekodrop-setup.exe') -Verb RunAs -Wait -PassThru -ErrorAction Stop",
+            "if ($setup.ExitCode -ne 0) { throw \"NekoDrop installer exited with code $($setup.ExitCode).\" }"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "    $programFiles64 = $env:ProgramW6432",
+            "    if (!$programFiles64) { $programFiles64 = $env:ProgramFiles }",
+            "    $uninstallScript = Join-Path $programFiles64 'nekodrop\\uninstall.ps1'",
+            "    if (Test-Path -LiteralPath $uninstallScript) {",
+            "        $arguments = '-NoProfile -File \"{0}\"' -f $uninstallScript",
+            "        $result = Start-Process -FilePath 'powershell.exe' -ArgumentList $arguments -Verb RunAs -Wait -PassThru -ErrorAction Stop",
+            "        if ($result.ExitCode -ne 0) { throw \"NekoDrop uninstaller exited with code $($result.ExitCode).\" }",
+            "    } else {",
+            "        Write-Warning 'If NekoDrop remains installed, use Windows Settings > Apps to remove it.'",
+            "    }",
+            "}"
+        ]
+    },
+    "checkver": {"github": "https://github.com/zheznanohana/nekodrop"},
+    "autoupdate": {
+        "architecture": {
+            "64bit": {"url": "https://github.com/zheznanohana/nekodrop/releases/download/v$version/nekodrop-$version-setup.exe#/nekodrop-setup.exe"}
+        }
+    }
+}
